@@ -1,0 +1,59 @@
+# Atlas Subgraph Configuration
+# Network: Base (chainId: 8453)
+
+specVersion: 0.0.5
+schema:
+  file: ./schema.graphql
+dataSources:
+  - kind: ethereum
+    name: PoolFactory
+    network: base
+    source:
+      # PoolFactory address on Base mainnet
+      address: "0x7867D0F66cC4042C818b57022f4Db585A8f314b3"
+      abi: PoolFactory
+      # Start block should be the block where your factory was deployed
+      # For Base, blocks are ~2 seconds, so adjust accordingly
+      startBlock: 41086000
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - Pool
+        - Protocol
+        - Manager
+      abis:
+        - name: PoolFactory
+          file: ../abi/PoolFactory.json
+        - name: PoolLogic
+          file: ../abi/PoolLogic.json
+      eventHandlers:
+        - event: FundCreated(address,bool,string,string,address,uint256,uint256,uint256,uint256)
+          handler: handleFundCreated
+      file: ./src/factory.ts
+templates:
+  - kind: ethereum
+    name: PoolLogic
+    network: base
+    source:
+      abi: PoolLogic
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - Pool
+        - Deposit
+        - Withdrawal
+        - User
+        - PoolDailySnapshot
+      abis:
+        - name: PoolLogic
+          file: ../abi/PoolLogic.json
+      eventHandlers:
+        - event: Deposit(address,address,address,uint256,uint256,uint256,uint256,uint256,uint256,uint256)
+          handler: handleDeposit
+        - event: Withdrawal(address,address,uint256,uint256,uint256,uint256,uint256,(address,uint256,bool)[],uint256)
+          handler: handleWithdrawal
+      file: ./src/pool.ts

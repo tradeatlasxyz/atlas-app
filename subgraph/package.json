@@ -1,0 +1,21 @@
+{
+  "name": "atlas-subgraph",
+  "version": "0.1.0",
+  "description": "The Graph subgraph for Atlas protocol on Base",
+  "license": "MIT",
+  "scripts": {
+    "codegen": "graph codegen",
+    "build": "graph build",
+    "deploy:studio": "graph deploy --studio atlas-base",
+    "deploy:hosted": "graph deploy --product hosted-service atlas/atlas-base",
+    "create:local": "graph create --node http://localhost:8020/ atlas-base",
+    "deploy:local": "graph deploy --node http://localhost:8020/ --ipfs http://localhost:5001 atlas-base"
+  },
+  "dependencies": {
+    "@graphprotocol/graph-cli": "^0.60.0",
+    "@graphprotocol/graph-ts": "^0.31.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  }
+}

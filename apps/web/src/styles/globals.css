@@ -1,0 +1,443 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Light theme (default) */
+:root {
+  --background: #E9E9E9;
+  --background-secondary: #f2f2f2;
+  --foreground: #232323;
+  --card: rgba(255, 255, 255, 0.55);
+  --modal-surface: rgba(233, 233, 233, 0.96);
+  --card-foreground: #232323;
+  --muted: #606060;
+  --muted-foreground: #7a7a7a;
+  --border: rgba(35, 35, 35, 0.14);
+  --accent: #C6B9FF;
+  --accent-strong: #5A4AB8;
+  --accent2: #C6B9FF;
+  --accent-foreground: #232323;
+  --warning-text: #a16207;
+  --danger-text: #b91c1c;
+  --noise: url("/brand/atlas/noise-light.jpg");
+
+  /* Surface overlays – subtle tints that adapt per theme */
+  --surface: rgba(0, 0, 0, 0.04);
+  --surface-hover: rgba(0, 0, 0, 0.06);
+  --surface-active: rgba(0, 0, 0, 0.10);
+
+  /* Dashboard mockup frame */
+  --dashboard-mockup-bg: #e8e8e8;
+  --dashboard-header-bg: #ebebeb;
+  --dashboard-stats-bg: #f3f3f3;
+  --card-bg: #eaeaea;
+
+  color-scheme: light;
+}
+
+/* Mobile: make cards solid (no transparency) */
+@media (max-width: 767px) {
+  :root {
+    --card: #ffffff;
+  }
+
+  .dark {
+    --card: #1e1e1e;
+  }
+}
+
+/* Dark theme */
+.dark {
+  --background: #181818;
+  --background-secondary: #202020;
+  --foreground: #E9E9E9;
+  --card: rgba(255, 255, 255, 0.04);
+  --modal-surface: rgba(24, 24, 24, 0.94);
+  --card-foreground: #E9E9E9;
+  --muted: #b8b8b8;
+  --muted-foreground: #909090;
+  --border: rgba(255, 255, 255, 0.12);
+  --accent: #C6B9FF;
+  --accent-strong: #C6B9FF;
+  --accent2: #C6B9FF;
+  --accent-foreground: #232323;
+  --warning-text: #fcd34d;
+  --danger-text: #fca5a5;
+  --noise: url("/brand/atlas/noise-dark.jpg");
+
+  /* Surface overlays – subtle tints that adapt per theme */
+  --surface: rgba(255, 255, 255, 0.05);
+  --surface-hover: rgba(255, 255, 255, 0.08);
+  --surface-active: rgba(255, 255, 255, 0.12);
+
+  /* Dashboard mockup frame */
+  --dashboard-mockup-bg: #2c2c2c;
+  --dashboard-header-bg: #1f1f1f;
+  --dashboard-stats-bg: #333333;
+  --card-bg: #2a2a2a;
+
+  color-scheme: dark;
+}
+
+/* Vault / Strategy cards — dark mode background */
+[data-theme-card] {
+  background: #eaeaea;
+}
+
+.dark [data-theme-card] {
+  background: #2a2a2a;
+}
+
+/* Horizontal scroll edge fade for scrollable rows */
+.scroll-fade-x {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 3%, black 97%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 3%, black 97%, transparent 100%);
+}
+
+/* Dark mode: purple-tinted illustrations instead of plain invert */
+.dark .illustration-tint {
+  filter: invert(1) brightness(0.85) sepia(1) hue-rotate(210deg) saturate(2.5);
+}
+
+body {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(circle at 45% 35%, rgba(198, 185, 255, 0.22), transparent 42%),
+    var(--noise);
+  background-repeat: no-repeat, repeat;
+  background-size: 1200px 1200px, 900px 900px;
+  color: var(--foreground);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  padding-top: env(safe-area-inset-top);
+  padding-right: env(safe-area-inset-right);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+}
+
+.dark body {
+  background-image:
+    radial-gradient(circle at 45% 35%, rgba(198, 185, 255, 0.18), transparent 45%),
+    var(--noise);
+  background-repeat: no-repeat, repeat;
+  background-size: 1200px 1200px, 900px 900px;
+}
+
+.card {
+  @apply rounded-2xl border shadow-xl;
+  background-color: var(--card);
+  border-color: var(--border);
+}
+
+.dark .card {
+  @apply shadow-black/40;
+}
+
+.btn {
+  @apply inline-flex items-center justify-center px-4 py-2 rounded-xl font-semibold transition-all;
+}
+
+.touch-target {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.safe-area-content {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.safe-area-inset-x {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+.safe-area-inset-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.btn-primary {
+  @apply btn bg-gradient-to-r from-accent to-accent2 hover:brightness-110;
+  color: var(--accent-foreground);
+}
+
+.btn-ghost {
+  @apply btn transition-colors;
+  background-color: var(--surface);
+  color: var(--foreground);
+}
+
+.btn-ghost:hover {
+  background-color: var(--surface-hover);
+}
+
+.dark .btn-ghost {
+  background-color: var(--surface);
+  color: var(--foreground);
+}
+
+.dark .btn-ghost:hover {
+  background-color: var(--surface-hover);
+}
+
+/* Text colors */
+.text-muted {
+  color: var(--muted);
+}
+
+.text-foreground {
+  color: var(--foreground);
+}
+
+/* Improve warning/error readability across light and dark themes */
+.text-amber-300,
+.text-amber-400 {
+  color: var(--warning-text);
+}
+
+.text-red-300,
+.text-red-400 {
+  color: var(--danger-text);
+}
+
+/* Background colors */
+.bg-card {
+  background-color: var(--card);
+}
+
+.bg-background {
+  background-color: var(--background);
+}
+
+.bg-background-secondary {
+  background-color: var(--background-secondary);
+}
+
+/* Border colors */
+.border-border {
+  border-color: var(--border);
+}
+
+/* Animations */
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.25s ease-out;
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-scale-in {
+  animation: scale-in 0.2s ease-out;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.15s ease-out;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.2s ease-out;
+}
+
+@keyframes atlas-chart-line-draw {
+  from {
+    stroke-dashoffset: 1000;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes atlas-chart-area-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 0.12;
+  }
+}
+
+@keyframes atlas-chart-point-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.atlas-chart-line {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: atlas-chart-line-draw 1.2s ease-out forwards;
+}
+
+.atlas-chart-area {
+  animation: atlas-chart-area-fade 0.8s ease-out 0.2s forwards;
+  opacity: 0;
+}
+
+.atlas-chart-point {
+  animation: atlas-chart-point-pop 0.35s ease-out forwards;
+  opacity: 0;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .atlas-chart-line,
+  .atlas-chart-area,
+  .atlas-chart-point,
+  .animate-scale-in,
+  .animate-fade-in,
+  .animate-slide-up,
+  .animate-slide-in-right {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Scrollbar styling for dark mode */
+.dark ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Hide scrollbar utility */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* AppKit / Reown Connect Wallet button overrides */
+:root {
+  --wui-color-accent-100: #C6B9FF !important;
+  --wui-color-accent-090: #d4cbff !important;
+  --wui-color-accent-080: #e2dbff !important;
+  --w3m-accent-color: #C6B9FF !important;
+  --w3m-accent: #C6B9FF !important;
+  /* Wallet modal background — use our grey */
+  --w3m-color-mix: #E9E9E9 !important;
+  --w3m-bg-color: #E9E9E9 !important;
+  --w3m-background-color: #E9E9E9 !important;
+  --wui-color-bg-100: #E9E9E9 !important;
+  --wui-color-bg-125: #dcdcdc !important;
+  --wui-color-bg-150: #d0d0d0 !important;
+  --wui-color-bg-175: #c4c4c4 !important;
+  --wui-color-bg-200: #b8b8b8 !important;
+  --wui-color-bg-225: #acacac !important;
+  --wui-color-fg-100: #232323 !important;
+  --wui-color-fg-125: #3a3a3a !important;
+  --wui-color-fg-150: #555555 !important;
+  --wui-color-fg-175: #6e6e6e !important;
+  --wui-color-fg-200: #888888 !important;
+}
+
+.dark {
+  --w3m-color-mix: #181818 !important;
+  --w3m-bg-color: #181818 !important;
+  --w3m-background-color: #181818 !important;
+  --wui-color-bg-100: #181818 !important;
+  --wui-color-bg-125: #1e1e1e !important;
+  --wui-color-bg-150: #252525 !important;
+  --wui-color-bg-175: #2c2c2c !important;
+  --wui-color-bg-200: #333333 !important;
+  --wui-color-bg-225: #3a3a3a !important;
+  --wui-color-fg-100: #E9E9E9 !important;
+  --wui-color-fg-125: #d0d0d0 !important;
+  --wui-color-fg-150: #b0b0b0 !important;
+  --wui-color-fg-175: #909090 !important;
+  --wui-color-fg-200: #707070 !important;
+}
+
+wui-connect-button,
+w3m-button,
+appkit-button,
+[class*="wui-connect-button"],
+[class*="w3m-button"] {
+  --wui-color-accent-100: #C6B9FF !important;
+}
+
+/* Override AppKit button background */
+wui-connect-button::part(button),
+w3m-button::part(button) {
+  background: #C6B9FF !important;
+  color: #232323 !important;
+}
+
+/* Fallback for shadow DOM piercing */
+.btn-connect-wallet,
+button[data-testid="connect-wallet-button"] {
+  background: linear-gradient(to right, #C6B9FF, #C6B9FF) !important;
+  color: #232323 !important;
+}

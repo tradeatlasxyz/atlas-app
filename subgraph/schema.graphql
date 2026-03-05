@@ -1,0 +1,115 @@
+# Atlas Subgraph Schema
+# This schema defines the entities for indexing vault data on Base
+
+"""
+Pool entity represents a Atlas vault
+"""
+type Pool @entity {
+  id: ID!
+  address: Bytes!
+  name: String!
+  symbol: String!
+  manager: Bytes!
+  createdAt: BigInt!
+  createdAtBlock: BigInt!
+  totalSupply: BigInt!
+  
+  # Relations
+  deposits: [Deposit!]! @derivedFrom(field: "pool")
+  withdrawals: [Withdrawal!]! @derivedFrom(field: "pool")
+  dailySnapshots: [PoolDailySnapshot!]! @derivedFrom(field: "pool")
+  
+  # Aggregated stats
+  totalDepositsUSD: BigDecimal!
+  totalWithdrawalsUSD: BigDecimal!
+  depositorCount: Int!
+}
+
+"""
+Deposit event entity
+"""
+type Deposit @entity {
+  id: ID!
+  pool: Pool!
+  user: User!
+  userAddress: Bytes!
+  assetDeposited: Bytes!
+  amountDeposited: BigInt!
+  valueDeposited: BigInt!
+  sharesReceived: BigInt!
+  timestamp: BigInt!
+  blockNumber: BigInt!
+  txHash: Bytes!
+}
+
+"""
+Withdrawal event entity
+"""
+type Withdrawal @entity {
+  id: ID!
+  pool: Pool!
+  user: User!
+  userAddress: Bytes!
+  sharesWithdrawn: BigInt!
+  valueWithdrawn: BigInt!
+  timestamp: BigInt!
+  blockNumber: BigInt!
+  txHash: Bytes!
+}
+
+"""
+Daily snapshot of pool metrics
+"""
+type PoolDailySnapshot @entity {
+  id: ID!
+  pool: Pool!
+  date: Int!
+  tvl: BigInt!
+  sharePrice: BigDecimal!
+  totalSupply: BigInt!
+  totalDeposits: BigInt!
+  totalWithdrawals: BigInt!
+  depositorCount: Int!
+  timestamp: BigInt!
+}
+
+"""
+User entity to track depositor activity
+"""
+type User @entity {
+  id: ID!
+  address: Bytes!
+  firstDepositAt: BigInt!
+  deposits: [Deposit!]! @derivedFrom(field: "user")
+  withdrawals: [Withdrawal!]! @derivedFrom(field: "user")
+  
+  # Aggregated stats
+  totalDepositsUSD: BigDecimal!
+  totalWithdrawalsUSD: BigDecimal!
+  poolCount: Int!
+}
+
+"""
+Global protocol statistics
+"""
+type Protocol @entity {
+  id: ID!
+  totalPools: Int!
+  totalDepositors: Int!
+  totalTVL: BigDecimal!
+  totalDepositsUSD: BigDecimal!
+  totalWithdrawalsUSD: BigDecimal!
+  lastUpdated: BigInt!
+}
+
+"""
+Manager entity to track vault managers
+"""
+type Manager @entity {
+  id: ID!
+  address: Bytes!
+  pools: [Pool!]!
+  totalTVL: BigDecimal!
+  poolCount: Int!
+  firstPoolCreatedAt: BigInt!
+}

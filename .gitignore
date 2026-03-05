@@ -1,0 +1,40 @@
+node_modules
+.env
+.openzeppelin/unknown-31337.json
+.openzeppelin/unknown-137.json
+
+#Hardhat files
+cache
+artifacts
+types
+
+#VIM
+*.swp
+
+#Mac Files
+*.DS_Store
+
+#Coverage
+coverage/
+coverage.json
+
+#VScode
+.vscode
+
+#Foundry
+cache_forge
+out
+.vercel
+.env*.local
+evals/runs/
+
+# Interim PDF extraction artifact (do not commit; replaced by official logo exports)
+apps/web/public/brand/atlas/mark.png
+Atlas/
+
+# Allow committed Atlas brand assets under apps/web/public
+!apps/web/public/brand/atlas/
+!apps/web/public/brand/atlas/**
+
+# Cursor IDE
+.cursor/
